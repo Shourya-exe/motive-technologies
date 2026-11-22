@@ -6,8 +6,8 @@ import { ArrowRight, CheckCircle2, Zap, Layout, TrendingUp, Cpu, ShieldCheck, Cl
 
 export const BrandIntroSection: React.FC = () => {
   return (
-    <section className="py-24 lg:py-36 bg-motive-offwhite/40 border-b border-motive-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-20 lg:py-28 bg-[#F6F6F8] border-b border-[#E4E4EC]">
+      <div className="w-full max-w-[1780px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
         
         {/* Top Eyebrow & Major Headline Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16 pb-16 border-b border-motive-border">
@@ -27,32 +27,6 @@ export const BrandIntroSection: React.FC = () => {
             <p className="text-lg sm:text-xl text-motive-black font-medium leading-relaxed">
               At Motive Technologies, we build smart automations, fast modern websites, and search engine visibility so your team spends less time on repetitive busywork, answers customers faster, and wins more business.
             </p>
-            
-            {/* Quick Metrics Bar replacing text wall */}
-            <div className="grid grid-cols-3 gap-3 pt-2">
-              <div className="p-3 bg-white rounded-lg border border-motive-border text-center">
-                <span className="block font-mono text-base sm:text-lg font-bold text-motive-red">&lt; 12s</span>
-                <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">Customer Reply Time</span>
-              </div>
-              <div className="p-3 bg-white rounded-lg border border-motive-border text-center">
-                <span className="block font-mono text-base sm:text-lg font-bold text-motive-black">20–40h</span>
-                <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">Saved Each Week</span>
-              </div>
-              <div className="p-3 bg-white rounded-lg border border-motive-border text-center">
-                <span className="block font-mono text-base sm:text-lg font-bold text-motive-black">98/100</span>
-                <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">Website Speed Score</span>
-              </div>
-            </div>
-
-            <div className="pt-2">
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-motive-black hover:text-motive-red transition-colors group"
-              >
-                <span>Learn More About How We Work</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-motive-red" />
-              </Link>
-            </div>
           </div>
         </div>
 

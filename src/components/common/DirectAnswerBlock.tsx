@@ -1,5 +1,7 @@
+'use client';
+
 import React from 'react';
-import { Sparkles, CheckCircle2, ArrowRight } from 'lucide-react';
+import { CheckCircle2, ArrowRight, ShieldCheck, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 
 interface DirectAnswerBlockProps {
@@ -18,54 +20,69 @@ export const DirectAnswerBlock: React.FC<DirectAnswerBlockProps> = ({
   ctaText,
 }) => {
   return (
-    <article className="my-8 p-6 sm:p-8 bg-zinc-950 text-white rounded-2xl border border-zinc-800 shadow-xl relative overflow-hidden">
-      <div className="absolute inset-0 grid-bg-dark opacity-30 pointer-events-none" />
+    <article className="my-8 sm:my-10 p-7 sm:p-10 bg-white rounded-2xl border border-zinc-200/90 shadow-subtle hover:border-zinc-300 hover:shadow-premium transition-all duration-300 relative overflow-hidden">
+      {/* Subtle top accent gradient line */}
+      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-motive-red via-red-500 to-zinc-900" />
 
-      <div className="relative z-10 space-y-4">
-        {/* Eyebrow */}
-        <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
-          <span className="flex items-center gap-1.5 text-motive-red font-semibold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5" />
-            DIRECT ANSWER // EXECUTIVE SUMMARY (AEO &amp; GEO VERIFIED)
-          </span>
-          <span className="hidden sm:inline px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-[10px] text-emerald-400 font-mono">
-            &check; AI ENGINE CITABLE
+      <div className="space-y-6">
+        {/* Header eyebrow badge row */}
+        <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-700">
+            <span className="w-1.5 h-1.5 rounded-full bg-motive-red" />
+            <span className="font-bold uppercase tracking-wider text-[11px]">
+              QUICK OVERVIEW &bull; WHY MOTIVE
+            </span>
+          </div>
+          <span className="inline-flex items-center gap-1.5 text-[11px] text-zinc-500 font-medium">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+            <span>Guaranteed Quality &amp; Full Ownership</span>
           </span>
         </div>
 
         {/* Question Heading */}
-        <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+        <h3 className="text-2xl sm:text-3xl font-extrabold text-motive-black tracking-tight leading-tight">
           {question}
         </h3>
 
-        {/* Concise Direct Answer */}
-        <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
+        {/* Direct Answer Paragraph */}
+        <p className="text-base sm:text-lg text-zinc-600 leading-relaxed font-normal">
           {directAnswer}
         </p>
 
-        {/* Structured Key Takeaways */}
-        <div className="pt-2">
-          <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider block mb-2 font-semibold">
-            Key Architecture Takeaways:
+        {/* Key Architecture Takeaways */}
+        <div className="pt-2 space-y-3">
+          <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-widest block font-bold">
+            KEY BENEFITS FOR YOUR BUSINESS
           </span>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-300">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {keyTakeaways.map((takeaway, idx) => (
-              <li key={idx} className="flex items-start gap-2 bg-zinc-900/60 p-2.5 rounded-lg border border-zinc-800/80">
-                <CheckCircle2 className="w-3.5 h-3.5 text-motive-red shrink-0 mt-0.5" />
-                <span>{takeaway}</span>
-              </li>
+              <div
+                key={idx}
+                className="group flex items-start gap-3 p-3.5 sm:p-4 rounded-xl bg-motive-offwhite/70 border border-zinc-200/80 hover:border-zinc-300 hover:bg-white hover:shadow-subtle transition-all duration-200"
+              >
+                <div className="w-6 h-6 rounded-lg bg-red-50 border border-red-100 flex items-center justify-center text-motive-red shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-motive-red" />
+                </div>
+                <span className="text-xs sm:text-sm text-zinc-800 font-medium leading-relaxed">
+                  {takeaway}
+                </span>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
 
+        {/* Optional Action CTA */}
         {ctaUrl && ctaText && (
-          <div className="pt-3 border-t border-zinc-800/80 flex justify-end">
+          <div className="pt-4 border-t border-zinc-100 flex items-center justify-between">
+            <span className="text-xs font-mono text-zinc-400 hidden sm:inline">
+              You Own 100% of Your Code &amp; Data
+            </span>
             <Link
               href={ctaUrl}
-              className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-motive-red hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-motive-red hover:text-motive-black transition-colors group"
             >
               <span>{ctaText}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
         )}

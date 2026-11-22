@@ -13,30 +13,6 @@ const PROJECT_GRAPHICS: Record<string, { imageSrc: string; badge: string; metric
     metric: '98%',
     metricLabel: 'Stream Match Accuracy',
   },
-  'neurointent-bci-system': {
-    imageSrc: '/images/project-neurointent.jpg',
-    badge: 'BRAIN-COMPUTER INTERFACE',
-    metric: '< 500ms',
-    metricLabel: 'Thought Command Latency',
-  },
-  'aira-ai-attendance': {
-    imageSrc: '/images/project-aira.jpg',
-    badge: 'COMPUTER VISION AI',
-    metric: '99.4%',
-    metricLabel: 'Face Match Accuracy',
-  },
-  'neuromind-ai-assistant': {
-    imageSrc: '/images/project-neuromind.jpg',
-    badge: 'MEMORY-INSPIRED AI',
-    metric: '100%',
-    metricLabel: 'Context Retention',
-  },
-  'ai-court-legal-reasoning': {
-    imageSrc: '/images/project-aicourt.jpg',
-    badge: 'MULTI-AGENT REASONING',
-    metric: '3 Agents',
-    metricLabel: 'Prosecution, Defense & Judge',
-  },
   'enterprise-whatsapp-crm-automation': {
     imageSrc: '/images/case-whatsapp-ai-crm.jpg',
     badge: 'AUTONOMOUS CONVERSATIONAL AGENT',
@@ -61,6 +37,18 @@ const PROJECT_GRAPHICS: Record<string, { imageSrc: string; badge: string; metric
     metric: '+142%',
     metricLabel: 'Organic Search Growth',
   },
+  'custom-internal-knowledge-ai-bot': {
+    imageSrc: '/images/ai-agents-automation.jpg',
+    badge: 'ENTERPRISE RAG SEARCH',
+    metric: '< 5s',
+    metricLabel: 'Document Lookup Speed',
+  },
+  'mobile-field-inspection-app': {
+    imageSrc: '/images/web-engineering-platform.jpg',
+    badge: 'OFFLINE-FIRST MOBILE APP',
+    metric: '100%',
+    metricLabel: 'Data Retained Offline',
+  },
 };
 
 export const SelectedWorkSection: React.FC = () => {
@@ -73,8 +61,8 @@ export const SelectedWorkSection: React.FC = () => {
     : PROJECTS.filter(p => p.category === selectedFilter);
 
   return (
-    <section className="py-24 lg:py-36 bg-motive-offwhite/50 border-b border-motive-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-24 lg:py-36 bg-white border-b border-motive-border">
+      <div className="w-full max-w-[1780px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
         
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-16 border-b border-motive-border">

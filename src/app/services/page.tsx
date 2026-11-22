@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Bot, Code2, TrendingUp, CheckCircle2, Cpu, ArrowUpRight } from 'lucide-react';
-import { COMPANY_INFO, SERVICES } from '@/data/siteData';
+import { COMPANY_INFO, SERVICES, NAV_SERVICES_MENU } from '@/data/siteData';
 
 export const metadata: Metadata = {
   title: 'Our Capabilities & Services',
@@ -123,7 +123,7 @@ export default function ServicesPage() {
                     </span>
                     <div>
                       <span className="text-[10px] font-mono uppercase tracking-widest text-motive-grey block">
-                        CAPABILITY 0{idx + 1} // {service.category}
+                        {`CAPABILITY 0${idx + 1} // ${service.category}`}
                       </span>
                       <h2 className="text-2xl sm:text-3xl font-extrabold text-motive-black tracking-tight">
                         {service.title}
@@ -158,20 +158,62 @@ export default function ServicesPage() {
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {service.capabilities.map((cap, cIdx) => (
-                      <div
-                        key={cIdx}
-                        className="bg-white p-4 rounded border border-motive-border shadow-subtle hover:border-zinc-400 transition-colors"
-                      >
-                        <h3 className="text-sm font-bold text-motive-black mb-1.5 flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-motive-red shrink-0" />
-                          <span>{cap.title}</span>
-                        </h3>
-                        <p className="text-xs text-motive-grey leading-relaxed">
-                          {cap.description}
-                        </p>
-                      </div>
-                    ))}
+                    {service.capabilities.map((cap, cIdx) => {
+                      const slugMap: Record<string, string> = {
+                        'AI Agent Development': '/services/ai-agents',
+                        'AI Automation': '/services/ai-automation',
+                        'Data & Analytics': '/services/data-analytics',
+                        'Data Science': '/services/data-science',
+                        'SaaS Product Development': '/services/saas-development',
+                        'Custom Software & Web Apps': '/services/custom-software',
+                        'Website Development': '/services/website-development',
+                        'Mobile App Development': '/services/mobile-app-development',
+                        'CRM Development': '/services/crm-development',
+                        'ERP Development': '/services/erp-development',
+                        'Cloud & DevOps': '/services/cloud-devops',
+                      };
+                      const targetHref = slugMap[cap.title];
+
+                      const CardContent = (
+                        <>
+                          <div className="flex items-center justify-between mb-1.5">
+                            <h3 className="text-sm font-bold text-motive-black flex items-center gap-1.5">
+                              <span className="w-1.5 h-1.5 rounded-full bg-motive-red shrink-0" />
+                              <span>{cap.title}</span>
+                            </h3>
+                            {targetHref && (
+                              <ArrowRight className="w-3.5 h-3.5 text-motive-red opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+                            )}
+                          </div>
+                          <p className="text-xs text-motive-grey leading-relaxed">
+                            {cap.description}
+                          </p>
+                          {targetHref && (
+                            <span className="inline-flex items-center gap-1 text-[11px] font-mono text-motive-red font-semibold pt-2 group-hover:underline">
+                              <span>Explore Dedicated Page</span>
+                              <ArrowUpRight className="w-3 h-3" />
+                            </span>
+                          )}
+                        </>
+                      );
+
+                      return targetHref ? (
+                        <Link
+                          key={cIdx}
+                          href={targetHref}
+                          className="group bg-white p-4 rounded border border-motive-border shadow-subtle hover:border-zinc-400 hover:shadow-premium transition-all block"
+                        >
+                          {CardContent}
+                        </Link>
+                      ) : (
+                        <div
+                          key={cIdx}
+                          className="bg-white p-4 rounded border border-motive-border shadow-subtle hover:border-zinc-400 transition-colors"
+                        >
+                          {CardContent}
+                        </div>
+                      );
+                    })}
                   </div>
 
                   {/* Workflow preview strip */}
@@ -201,6 +243,64 @@ export default function ServicesPage() {
             </div>
           );
         })}
+      </section>
+
+      {/* Dedicated Service Deep Dives Directory */}
+      <section className="py-20 bg-motive-offwhite/50 border-t border-motive-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mb-12 space-y-3">
+            <div className="inline-flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-motive-red" />
+              <span className="font-mono text-xs uppercase tracking-widest text-motive-grey font-bold">
+                SPECIALIZED DIRECTORY
+              </span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-motive-black tracking-tight">
+              Explore All Individual Specialized Service Pages
+            </h2>
+            <p className="text-motive-grey text-base">
+              Each specialized service has its own dedicated engineering landing page with live interactive simulators, architectural blueprints, and client FAQs.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {NAV_SERVICES_MENU.map((category) => (
+              <div
+                key={category.category}
+                className="bg-white border border-motive-border rounded-xl p-6 sm:p-8 shadow-subtle space-y-4"
+              >
+                <div className="pb-3 border-b border-red-100 flex items-center justify-between">
+                  <span className="font-mono text-xs font-bold tracking-wider text-motive-red uppercase">
+                    {category.category}
+                  </span>
+                  <span className="font-mono text-xs text-zinc-400">
+                    {category.items.length} Dedicated Services
+                  </span>
+                </div>
+
+                <ul className="space-y-2">
+                  {category.items.map((item) => (
+                    <li key={item.label}>
+                      <Link
+                        href={item.href}
+                        className="group flex items-center justify-between p-3 rounded-lg hover:bg-motive-offwhite border border-transparent hover:border-zinc-200 transition-all text-sm font-semibold text-motive-black hover:text-motive-red"
+                      >
+                        <span className="flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-zinc-300 group-hover:bg-motive-red transition-colors" />
+                          <span>{item.label}</span>
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-xs font-mono text-motive-red opacity-0 group-hover:opacity-100 transition-opacity">
+                          <span>View Page</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* Conversion Banner */}

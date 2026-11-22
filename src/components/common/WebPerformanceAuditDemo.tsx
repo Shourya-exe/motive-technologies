@@ -80,7 +80,7 @@ export const WebPerformanceAuditDemo: React.FC = () => {
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
     };
-  }, [auditStep]);
+  }, [auditStep, isInView]);
 
   return (
     <div

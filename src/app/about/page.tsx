@@ -205,7 +205,7 @@ export default function AboutPage() {
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs font-bold text-motive-red">
-                  {principle.number} // COMMITMENT
+                  {`${principle.number} // COMMITMENT`}
                 </span>
                 <CheckCircle2 className="w-4 h-4 text-emerald-500" />
               </div>

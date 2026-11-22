@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { BrandLogo } from './BrandLogo';
-import { ChevronDown, ArrowRight, Menu, X, Bot, Code2, TrendingUp, Sparkles, PhoneCall } from 'lucide-react';
+import { ChevronDown, ArrowRight, Menu, X, Bot, Code2, TrendingUp, Sparkles, PhoneCall, Phone } from 'lucide-react';
 import { COMPANY_INFO, SERVICES, NAV_SERVICES_MENU } from '@/data/siteData';
 
 export const Navbar: React.FC = () => {
@@ -58,11 +58,11 @@ export const Navbar: React.FC = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-white/95 backdrop-blur-md border-b border-motive-border shadow-subtle py-3.5'
-          : 'bg-white/80 backdrop-blur-sm border-b border-transparent py-5'
+          ? 'bg-[#F6F6F8]/95 backdrop-blur-md border-b border-motive-border shadow-subtle py-3.5'
+          : 'bg-[#F6F6F8]/80 backdrop-blur-sm border-b border-transparent py-4 sm:py-5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1780px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
         <div className="flex items-center justify-between">
           {/* Brand Logo */}
           <BrandLogo size="md" />
@@ -71,13 +71,16 @@ export const Navbar: React.FC = () => {
           <nav className="hidden md:flex items-center space-x-1 lg:space-x-2 text-sm font-medium">
             <Link
               href="/"
-              className={`px-3 py-1.5 rounded transition-colors duration-150 ${
+              className={`relative px-3 py-1.5 transition-colors duration-150 ${
                 pathname === '/'
                   ? 'text-motive-black font-semibold'
                   : 'text-motive-grey hover:text-motive-black'
               }`}
             >
-              Home
+              <span>Home</span>
+              {pathname === '/' && (
+                <span className="absolute bottom-0 left-2.5 right-2.5 h-[2.5px] bg-[#E50914] rounded-full" />
+              )}
             </Link>
 
             {/* Services Dropdown */}
@@ -231,18 +234,18 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Right Action / CTA */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-4">
             <a
               href={`tel:${COMPANY_INFO.primaryPhone.replace(/\s+/g, '')}`}
-              className="text-xs font-mono text-motive-grey hover:text-motive-black transition-colors hidden lg:flex items-center gap-1.5 px-2 py-1"
+              className="text-xs sm:text-sm font-medium text-zinc-700 hover:text-black transition-colors hidden lg:flex items-center gap-1.5 px-2 py-1"
             >
-              <PhoneCall className="w-3.5 h-3.5 text-motive-red" />
+              <Phone className="w-3.5 h-3.5 text-[#E50914] fill-[#E50914]" />
               <span>{COMPANY_INFO.primaryPhone}</span>
             </a>
 
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-motive-black text-white text-xs font-semibold uppercase tracking-wider rounded hover:bg-motive-red transition-colors duration-200 shadow-sm group"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-black text-white text-xs font-semibold rounded-full hover:bg-motive-red transition-all duration-200 shadow-sm hover:shadow group"
             >
               <span>Let&apos;s Talk</span>
               <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />

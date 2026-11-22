@@ -5,8 +5,8 @@ import { TECH_ECOSYSTEM } from '@/data/siteData';
 
 export const TechEcosystemSection: React.FC = () => {
   return (
-    <section className="py-24 lg:py-36 bg-white border-b border-motive-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-24 lg:py-36 bg-[#F6F6F8] border-b border-motive-border">
+      <div className="w-full max-w-[1780px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
         
         {/* Section Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-16 border-b border-motive-border">
@@ -41,7 +41,7 @@ export const TechEcosystemSection: React.FC = () => {
             >
               <div className="flex items-center justify-between pb-3 border-b border-motive-border">
                 <span className="font-mono text-xs font-bold text-motive-red">
-                  // 0{idx + 1}
+                  {`// 0${idx + 1}`}
                 </span>
                 <span className="text-[10px] font-mono text-zinc-600 font-semibold uppercase">
                   RUNTIME SPEC

@@ -8,7 +8,7 @@ export const Footer: React.FC = () => {
   return (
     <footer className="bg-motive-dark text-white border-t border-motive-darkborder">
       {/* Upper Architectural Footer Strip */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+      <div className="w-full max-w-[1780px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8">
           
           {/* Column 1: Brand & Identity (5 cols on lg) */}
@@ -112,16 +112,34 @@ export const Footer: React.FC = () => {
                 <span className="font-mono text-[10px] font-bold text-red-400 uppercase tracking-wider block mb-1">
                   AI &amp; AUTOMATION
                 </span>
-                <p className="text-xs text-zinc-400 leading-relaxed pl-2 border-l border-zinc-800">
-                  AI Agents &bull; AI Automation &bull; Data &amp; Analytics &bull; Data Science
+                <p className="text-xs text-zinc-400 leading-relaxed pl-2 border-l border-zinc-800 space-x-1.5">
+                  <Link href="/services/ai-agents" className="hover:text-white transition-colors">AI Agents</Link>
+                  <span>&bull;</span>
+                  <Link href="/services/ai-automation" className="hover:text-white transition-colors">AI Automation</Link>
+                  <span>&bull;</span>
+                  <Link href="/services/data-analytics" className="hover:text-white transition-colors">Data &amp; Analytics</Link>
+                  <span>&bull;</span>
+                  <Link href="/services/data-science" className="hover:text-white transition-colors">Data Science</Link>
                 </p>
               </li>
               <li className="pt-1">
                 <span className="font-mono text-[10px] font-bold text-red-400 uppercase tracking-wider block mb-1">
                   ENGINEERING
                 </span>
-                <p className="text-xs text-zinc-400 leading-relaxed pl-2 border-l border-zinc-800">
-                  SaaS Products &bull; Custom Web Apps &bull; Mobile Apps &bull; CRM &bull; ERP &bull; Cloud &amp; DevOps
+                <p className="text-xs text-zinc-400 leading-relaxed pl-2 border-l border-zinc-800 flex flex-wrap gap-x-1.5 gap-y-1">
+                  <Link href="/services/saas-development" className="hover:text-white transition-colors">SaaS Products</Link>
+                  <span>&bull;</span>
+                  <Link href="/services/custom-software" className="hover:text-white transition-colors">Custom Software</Link>
+                  <span>&bull;</span>
+                  <Link href="/services/website-development" className="hover:text-white transition-colors">Websites</Link>
+                  <span>&bull;</span>
+                  <Link href="/services/mobile-app-development" className="hover:text-white transition-colors">Mobile Apps</Link>
+                  <span>&bull;</span>
+                  <Link href="/services/crm-development" className="hover:text-white transition-colors">CRM</Link>
+                  <span>&bull;</span>
+                  <Link href="/services/erp-development" className="hover:text-white transition-colors">ERP</Link>
+                  <span>&bull;</span>
+                  <Link href="/services/cloud-devops" className="hover:text-white transition-colors">Cloud &amp; DevOps</Link>
                 </p>
               </li>
             </ul>
@@ -221,7 +239,7 @@ export const Footer: React.FC = () => {
 
       {/* Bottom Utility Strip (Privacy | Terms | Cookies | Security | Accessibility | Sitemap) */}
       <div className="bg-black text-white border-t border-zinc-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium">
+        <div className="w-full max-w-[1780px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-6 gap-y-2 text-zinc-400">
             <Link
               href="/privacy"

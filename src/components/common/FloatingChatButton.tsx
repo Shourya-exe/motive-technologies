@@ -10,7 +10,7 @@ export const FloatingChatButton: React.FC = () => {
   return (
     <aside
       aria-label="Direct consultation chat"
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-3 select-none"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-3 select-none"
     >
       {/* Tooltip on hover / desktop */}
       <div
@@ -30,9 +30,9 @@ export const FloatingChatButton: React.FC = () => {
         aria-label="Chat with Motive Technologies on WhatsApp"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        className="relative group flex items-center justify-center w-14 h-14 rounded-full bg-black text-white shadow-2xl hover:bg-zinc-900 hover:scale-105 active:scale-95 transition-all duration-200 border-2 border-white focus:outline-none focus:ring-4 focus:ring-zinc-400"
+        className="relative group flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-black text-white shadow-2xl hover:bg-zinc-900 hover:scale-105 active:scale-95 transition-all duration-200 border-2 border-white focus:outline-none focus:ring-4 focus:ring-zinc-400"
       >
-        <MessageCircle className="w-6 h-6 stroke-[2.2] text-white transition-transform group-hover:scale-110" />
+        <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.2] text-white transition-transform group-hover:scale-110" />
         
         {/* Pulse indicator badge - Red */}
         <span className="absolute top-0 right-0 flex h-3.5 w-3.5 -mt-0.5 -mr-0.5">

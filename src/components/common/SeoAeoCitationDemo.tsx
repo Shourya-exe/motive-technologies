@@ -103,7 +103,7 @@ export const SeoAeoCitationDemo: React.FC = () => {
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
     };
-  }, [stage, selectedPromptIndex]);
+  }, [stage, selectedPromptIndex, isInView]);
 
   return (
     <div

@@ -5,41 +5,43 @@
 :root {
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-  --bg-primary: #FFFFFF;
-  --bg-secondary: #F7F7F7;
+  --bg-primary: #F6F6F8;
+  --bg-surface: #FFFFFF;
+  --bg-secondary: #EFEFF3;
   --text-primary: #111111;
-  --text-secondary: #777777;
-  --accent-red: #ED1C2E;
+  --text-secondary: #555555;
+  --accent-red: #E50914;
   --bg-dark: #090909;
-  --border-light: #E8E8E8;
+  --border-light: #E4E4EB;
 }
 
 @layer base {
   * {
     box-sizing: border-box;
-    border-color: #E8E8E8;
+    border-color: #E4E4EB;
   }
 
   html {
     scroll-behavior: smooth;
     color: #111111;
-    background-color: #FFFFFF;
+    background-color: #F6F6F8;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: #FFFFFF;
+    background-color: #F6F6F8;
     color: #111111;
     overflow-x: hidden;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    width: 100%;
   }
 
   ::selection {
-    background-color: #ED1C2E;
+    background-color: #E50914;
     color: #FFFFFF;
   }
 }

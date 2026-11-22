@@ -245,7 +245,7 @@ export default function SEODigitalGrowthPage() {
             >
               <div>
                 <span className="font-mono text-xs text-motive-red font-bold block mb-3">
-                  0{idx + 1} //
+                  {`0${idx + 1} //`}
                 </span>
                 <h3 className="text-base font-bold text-motive-black mb-2">
                   {cap.title}
