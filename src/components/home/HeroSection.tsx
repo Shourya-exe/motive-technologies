@@ -1,36 +1,19 @@
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import {
   ArrowRight,
   Zap,
   ShieldCheck,
   Star,
 } from 'lucide-react';
+import { HeroVideoBackdrop } from './HeroVideoBackdrop';
 
 export const HeroSection: React.FC = () => {
   return (
     <section className="relative overflow-hidden bg-[#070709] pt-20 sm:pt-24 lg:pt-32 pb-3 sm:pb-6 min-h-[85vh] sm:min-h-[88vh] lg:min-h-[92vh] flex flex-col justify-between border-b border-zinc-800">
       
-      {/* 01: High-Performance Full-Bleed Optimized Hero Backdrop */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
-        <Image
-          src="/images/hero-video-poster.jpg"
-          alt=""
-          fill
-          priority
-          quality={82}
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-
-        {/* Cinematic Directional Overlay: Ensures 100% typography contrast */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#070709]/95 via-[#070709]/75 to-[#070709]/20 lg:from-[#070709]/92 lg:via-[#070709]/60 lg:to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#070709]/80 via-transparent to-[#070709]" />
-        
-        {/* Soft Red Ambient Radial Core */}
-        <div className="absolute bottom-0 left-0 w-[480px] h-[320px] bg-[#E50914]/15 blur-[140px] rounded-full pointer-events-none" />
-      </div>
+      {/* 01: Continuous Looping Full-Bleed Hero Background Video */}
+      <HeroVideoBackdrop />
 
       {/* 02: Foreground Full-Width Container (Aligned Edge-to-Edge with Navbar) */}
       <div className="relative z-10 w-full max-w-[1780px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 flex-1 flex flex-col justify-center">
