@@ -6,12 +6,14 @@ interface BrandLogoProps {
   variant?: 'light' | 'dark';
   size?: 'sm' | 'md' | 'lg';
   withTagline?: boolean;
+  priority?: boolean;
 }
 
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   variant = 'dark',
   size = 'md',
   withTagline = false,
+  priority = false,
 }) => {
   const isDarkBg = variant === 'light'; // on dark background, text is white
 
@@ -50,7 +52,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           width={sizeClasses.width}
           height={sizeClasses.height}
           className="w-auto h-auto object-contain"
-          priority
+          priority={priority}
         />
       </div>
 

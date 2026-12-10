@@ -69,13 +69,13 @@ export const Navbar: React.FC = () => {
       <div className="w-full max-w-[1780px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
         <div className="flex items-center justify-between">
           {/* Brand Logo */}
-          <BrandLogo size="md" variant={isHeroDark ? 'light' : 'dark'} />
+          <BrandLogo size="md" variant={isHeroDark ? 'light' : 'dark'} priority />
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center space-x-1 lg:space-x-2 text-sm font-medium">
+          <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2 text-sm font-medium">
             <Link
               href="/"
-              className={`relative px-3 py-1.5 transition-colors duration-150 ${
+              className={`relative px-3 py-1.5 whitespace-nowrap shrink-0 transition-colors duration-150 ${
                 pathname === '/'
                   ? isHeroDark
                     ? 'text-white font-semibold'
@@ -202,7 +202,7 @@ export const Navbar: React.FC = () => {
 
             <Link
               href="/work"
-              className={`px-3 py-1.5 rounded transition-colors duration-150 ${
+              className={`px-3 py-1.5 rounded whitespace-nowrap shrink-0 transition-colors duration-150 ${
                 pathname === '/work'
                   ? isHeroDark
                     ? 'text-white font-semibold'
@@ -217,7 +217,7 @@ export const Navbar: React.FC = () => {
 
             <Link
               href="/blog"
-              className={`px-3 py-1.5 rounded transition-colors duration-150 ${
+              className={`px-3 py-1.5 rounded whitespace-nowrap shrink-0 transition-colors duration-150 ${
                 pathname.startsWith('/blog')
                   ? isHeroDark
                     ? 'text-white font-semibold'
@@ -232,7 +232,7 @@ export const Navbar: React.FC = () => {
 
             <Link
               href="/about"
-              className={`px-3 py-1.5 rounded transition-colors duration-150 ${
+              className={`px-3 py-1.5 rounded whitespace-nowrap shrink-0 transition-colors duration-150 ${
                 pathname === '/about'
                   ? isHeroDark
                     ? 'text-white font-semibold'
@@ -247,7 +247,7 @@ export const Navbar: React.FC = () => {
 
             <Link
               href="/contact"
-              className={`px-3 py-1.5 rounded transition-colors duration-150 ${
+              className={`px-3 py-1.5 rounded whitespace-nowrap shrink-0 transition-colors duration-150 ${
                 pathname === '/contact'
                   ? isHeroDark
                     ? 'text-white font-semibold'
@@ -262,10 +262,10 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Right Action / CTA */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-4 shrink-0">
             <a
               href={`tel:${COMPANY_INFO.primaryPhone.replace(/\s+/g, '')}`}
-              className={`text-xs sm:text-sm font-medium transition-colors hidden lg:flex items-center gap-1.5 px-2 py-1 ${
+              className={`text-xs sm:text-sm font-medium transition-colors hidden xl:flex items-center gap-1.5 px-2 py-1 whitespace-nowrap shrink-0 ${
                 isHeroDark ? 'text-zinc-200 hover:text-white' : 'text-zinc-700 hover:text-black'
               }`}
             >
@@ -275,7 +275,7 @@ export const Navbar: React.FC = () => {
 
             <Link
               href="/contact"
-              className={`inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold rounded-full transition-all duration-200 shadow-sm hover:shadow group ${
+              className={`inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold rounded-full whitespace-nowrap shrink-0 transition-all duration-200 shadow-sm hover:shadow group ${
                 isHeroDark
                   ? 'bg-white text-zinc-950 hover:bg-[#E50914] hover:text-white'
                   : 'bg-black text-white hover:bg-motive-red'
@@ -286,11 +286,11 @@ export const Navbar: React.FC = () => {
             </Link>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center gap-2">
+          {/* Mobile & Tablet Menu Button */}
+          <div className="lg:hidden flex items-center gap-2 shrink-0">
             <Link
               href="/contact"
-              className={`px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider rounded ${
+              className={`px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider rounded whitespace-nowrap shrink-0 ${
                 isHeroDark ? 'bg-[#E50914] text-white' : 'bg-motive-black text-white'
               }`}
             >
@@ -310,9 +310,9 @@ export const Navbar: React.FC = () => {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile & Tablet Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-b border-motive-border px-4 pt-3 pb-6 space-y-4 shadow-lg animate-in slide-in-from-top duration-200">
+        <div className="lg:hidden bg-white border-b border-motive-border px-4 pt-3 pb-6 space-y-4 shadow-lg animate-in slide-in-from-top duration-200">
           <div className="space-y-1">
             <Link
               href="/"

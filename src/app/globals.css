@@ -84,3 +84,37 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #9CA3AF;
 }
+
+@keyframes motive-ticker {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-motive-ticker {
+  display: flex;
+  animation: motive-ticker 35s linear infinite;
+  will-change: transform;
+}
+
+.animate-motive-ticker:hover {
+  animation-play-state: paused;
+}
+
+.section-defer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-motive-ticker {
+    animation: none;
+  }
+}
+

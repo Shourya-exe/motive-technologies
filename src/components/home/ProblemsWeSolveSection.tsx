@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Clock, ShieldAlert, Sparkles, AlertCircle, CheckCircle2, Zap } from 'lucide-react';
+import { ArrowRight, AlertCircle, CheckCircle2, Zap } from 'lucide-react';
+import { OperationalShiftVisual } from './OperationalShiftVisual';
 
 interface ProblemItem {
   id: string;
@@ -89,7 +89,7 @@ export const ProblemsWeSolveSection: React.FC = () => {
   const activeProblem = PROBLEMS.find((p) => p.id === activeId) || PROBLEMS[0];
 
   return (
-    <section className="py-24 lg:py-36 bg-white border-b border-motive-border">
+    <section id="problems-we-solve" className="py-24 lg:py-36 bg-white border-b border-motive-border">
       <div className="w-full max-w-[1780px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
         
         {/* Section Header */}
@@ -114,55 +114,10 @@ export const ProblemsWeSolveSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Visual Transformation Showcase Graphic */}
-        <div className="my-14 rounded-2xl overflow-hidden border border-zinc-200 bg-zinc-950 shadow-xl relative group">
-          <div className="relative aspect-[21/9] sm:aspect-[21/8] w-full overflow-hidden">
-            <Image
-              src="/images/manual-chaos-vs-ai-pipeline.jpg"
-              alt="Motive Technologies Transformation: Manual Operational Chaos vs. Autonomous AI Pipeline"
-              fill
-              sizes="(max-width: 1200px) 100vw, 1200px"
-              className="object-cover object-center group-hover:scale-[1.02] transition-transform duration-700 ease-out"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/40 pointer-events-none" />
+        {/* Interactive Visual Transformation Showcase */}
+        <OperationalShiftVisual />
 
-            {/* Overlaid Transformation Banner */}
-            <div className="absolute inset-0 p-6 sm:p-10 flex flex-col justify-between z-10 pointer-events-none">
-              <div className="flex items-center justify-between">
-                <span className="px-3 py-1 rounded-full text-[10px] sm:text-xs font-mono font-bold uppercase tracking-widest bg-black/70 text-emerald-400 border border-white/10 backdrop-blur">
-                  THE OPERATIONAL SHIFT // VISUAL ARCHITECTURE
-                </span>
-                <span className="px-3 py-1 rounded-full text-[10px] sm:text-xs font-mono font-bold uppercase tracking-widest bg-motive-red text-white shadow-sm">
-                  10X OPERATIONAL LEVERAGE
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
-                <div className="bg-black/60 backdrop-blur-md p-4 rounded-xl border border-red-500/30 space-y-1">
-                  <div className="flex items-center gap-2 text-red-400 text-xs font-mono font-bold uppercase tracking-wider">
-                    <span className="w-2 h-2 rounded-full bg-red-500" />
-                    <span>Traditional Manual Friction</span>
-                  </div>
-                  <p className="text-xs text-zinc-300">
-                    4.2h response latency &bull; Human spreadsheet errors &bull; Lost revenue &bull; 35% bounce
-                  </p>
-                </div>
-
-                <div className="bg-black/60 backdrop-blur-md p-4 rounded-xl border border-emerald-500/30 space-y-1">
-                  <div className="flex items-center gap-2 text-emerald-400 text-xs font-mono font-bold uppercase tracking-wider">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                    <span>Motive Autonomous Engine</span>
-                  </div>
-                  <p className="text-xs text-zinc-300">
-                    &lt; 12s AI response &bull; 100% CRM precision &bull; 24/7 lead capture &bull; Sub-second speed
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Problem Selector Bar */}
+        {/* Problem Selector Bar (Preserved Exactly as Original) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pb-8">
           {PROBLEMS.map((prob) => {
             const isSelected = prob.id === activeId;
@@ -224,7 +179,7 @@ export const ProblemsWeSolveSection: React.FC = () => {
           })}
         </div>
 
-        {/* Active Problem / Solution Deep-Dive Display */}
+        {/* Active Problem / Solution Deep-Dive Display (Preserved Exactly as Original) */}
         <div className="bg-zinc-50 border border-motive-border rounded-2xl p-6 sm:p-10 lg:p-12 shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             

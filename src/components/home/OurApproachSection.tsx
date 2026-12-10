@@ -8,7 +8,7 @@ export const OurApproachSection: React.FC = () => {
   const [activeStep, setActiveStep] = useState(0);
 
   return (
-    <section className="py-24 lg:py-36 bg-[#F6F6F8] border-b border-motive-border">
+    <section className="section-defer py-20 sm:py-24 lg:py-36 bg-[#F6F6F8] border-b border-motive-border">
       <div className="w-full max-w-[1780px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
         
         {/* Section Header */}
@@ -44,6 +44,8 @@ export const OurApproachSection: React.FC = () => {
                 onClick={() => setActiveStep(idx)}
                 aria-label={`Select methodology phase ${step.number}: ${step.name}`}
                 className={`group text-left p-4 rounded-lg transition-all duration-200 cursor-pointer border ${
+                  idx === PROCESS_STEPS.length - 1 ? 'col-span-2 sm:col-span-1' : ''
+                } ${
                   isActive
                     ? 'bg-motive-black text-white border-motive-black shadow-md'
                     : 'bg-white text-zinc-700 border-motive-border hover:bg-zinc-100 hover:text-motive-black hover:border-zinc-300 hover:shadow-sm'

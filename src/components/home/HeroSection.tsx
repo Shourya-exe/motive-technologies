@@ -1,7 +1,6 @@
-'use client';
-
-import React, { useRef, useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   ArrowRight,
   Zap,
@@ -10,35 +9,22 @@ import {
 } from 'lucide-react';
 
 export const HeroSection: React.FC = () => {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  // Ensure autoplay on mobile and low-power devices
-  useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.play().catch(() => {
-        // Autoplay policy handled via playsInline & muted
-      });
-    }
-  }, []);
-
   return (
     <section className="relative overflow-hidden bg-[#070709] pt-20 sm:pt-24 lg:pt-32 pb-3 sm:pb-6 min-h-[85vh] sm:min-h-[88vh] lg:min-h-[92vh] flex flex-col justify-between border-b border-zinc-800">
       
-      {/* 01: High-Performance Full-Bleed Background Video */}
+      {/* 01: High-Performance Full-Bleed Optimized Hero Backdrop */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
-        <video
-          ref={videoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          poster="/images/hero-video-poster.jpg"
-          className="w-full h-full object-cover object-center"
-        >
-          <source src="/videos/hero-bg.mp4" type="video/mp4" />
-        </video>
+        <Image
+          src="/images/hero-video-poster.jpg"
+          alt=""
+          fill
+          priority
+          quality={82}
+          sizes="100vw"
+          className="object-cover object-center"
+        />
 
-        {/* Cinematic Directional Overlay: Ensures 100% typography contrast while letting 3D motion shine */}
+        {/* Cinematic Directional Overlay: Ensures 100% typography contrast */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#070709]/95 via-[#070709]/75 to-[#070709]/20 lg:from-[#070709]/92 lg:via-[#070709]/60 lg:to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#070709]/80 via-transparent to-[#070709]" />
         

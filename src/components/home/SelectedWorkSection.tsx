@@ -61,7 +61,7 @@ export const SelectedWorkSection: React.FC = () => {
     : PROJECTS.filter(p => p.category === selectedFilter);
 
   return (
-    <section className="py-24 lg:py-36 bg-white border-b border-motive-border">
+    <section className="section-defer py-20 sm:py-24 lg:py-36 bg-white border-b border-motive-border">
       <div className="w-full max-w-[1780px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
         
         {/* Section Header */}
@@ -133,7 +133,7 @@ export const SelectedWorkSection: React.FC = () => {
                     <div className="relative rounded-xl overflow-hidden border border-zinc-200 bg-zinc-950 aspect-[16/11] group/img shadow-md">
                       
                       {/* Floating Badge */}
-                      <div className="absolute top-3 left-3 right-3 z-10 flex items-center justify-between pointer-events-none">
+                      <div className="absolute top-3 left-3 right-3 z-10 flex flex-wrap items-center justify-between gap-1.5 pointer-events-none">
                         <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-black/80 backdrop-blur text-emerald-400 border border-white/10">
                           {visual.badge}
                         </span>
@@ -147,7 +147,8 @@ export const SelectedWorkSection: React.FC = () => {
                         src={visual.imageSrc}
                         alt={project.title}
                         fill
-                        sizes="(max-width: 768px) 100vw, 450px"
+                        quality={80}
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 45vw, 560px"
                         className="object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out"
                       />
 

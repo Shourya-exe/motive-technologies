@@ -56,7 +56,7 @@ export const ClientFAQSection: React.FC = () => {
   };
 
   return (
-    <section className="py-24 lg:py-36 bg-white border-b border-motive-border">
+    <section className="section-defer py-20 sm:py-24 lg:py-36 bg-white border-b border-motive-border">
       <div className="w-full max-w-[1780px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
         
         {/* Section Header */}

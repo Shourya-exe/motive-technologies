@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, PhoneCall, ShieldCheck, MessageCircle, Clock, Zap } from 'lucide-react';
@@ -7,7 +5,7 @@ import { COMPANY_INFO } from '@/data/siteData';
 
 export const FinalConversionSection: React.FC = () => {
   return (
-    <section className="relative py-24 lg:py-32 bg-motive-dark text-white border-b border-motive-darkborder overflow-hidden">
+    <section className="section-defer relative py-20 sm:py-24 lg:py-32 bg-motive-dark text-white border-b border-motive-darkborder overflow-hidden">
       {/* Background Architectural Grid */}
       <div className="absolute inset-0 grid-bg-dark opacity-40 pointer-events-none" />
 
