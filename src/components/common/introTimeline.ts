@@ -8,10 +8,10 @@ export interface IntroTimelineConfig {
 }
 
 export const DEFAULT_INTRO_TIMELINE: IntroTimelineConfig = {
-  revealAtMs: 750,
-  liftAtMs: 1850,
-  exitAtMs: 2450,
-  doneAtMs: 3000,
+  revealAtMs: 800,
+  liftAtMs: 2000,
+  exitAtMs: 2950,
+  doneAtMs: 3450,
 };
 
 export function getIntroPhaseForElapsed(
